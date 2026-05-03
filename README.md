@@ -11,7 +11,20 @@ Describe what you want. VidMCP picks the best model, runs the pipeline, and deli
 - Memory — remembers your style and preferences across sessions
 - Raw video processing — upload footage, auto-transcribe, detect filler words
 - File support — animate images, restyle footage, add voiceover
+- BYOK — bring your own API keys, pay providers directly, zero markup
 - Works everywhere — Claude Desktop, ChatGPT, Cursor, Windsurf
+
+## BYOK — Bring Your Own Keys
+
+VidMCP follows a BYOK model. You connect your own API keys from Kling, Runway, Fal.ai, and ElevenLabs. You pay those providers directly at their standard rates. VidMCP charges only for the intelligence layer — smart routing, pipeline management, and memory — not for the generation itself.
+
+This means:
+- No hidden markup on video generation costs
+- Full control over which providers you use
+- Switch providers any time without changing your workflow
+- Use free tiers where available
+
+No keys at all? VidMCP still works using free fallbacks automatically.
 
 ## Install
 
@@ -52,8 +65,14 @@ MAX_RETRIES=3
 
 **Don't have all keys?** No problem. VidMCP auto-detects what you have and uses the best available. Falls back to free options automatically.
 
+**Priority order VidMCP follows:**
+```
+Video:   Kling → Fal.ai → Pollinations (free)
+Audio:   ElevenLabs → Edge TTS (free)
+```
+
 Get free credits:
-- Fal.ai → fal.ai — free $1 on signup
+- Fal.ai → fal.ai — free $1 on signup, no credit card
 - ElevenLabs → elevenlabs.io — free tier available
 - Pollinations — zero signup, always free, used as fallback
 
@@ -197,7 +216,7 @@ vidmcp/
 │   ├── fal_provider.py — Fal.ai + auto fallback
 │   ├── elevenlabs.py  — audio + Edge TTS fallback
 │   └── whisper_provider.py — transcription
-└── .env               — your API keys
+└── .env               — your API keys (never committed)
 ```
 
 ## Built with
